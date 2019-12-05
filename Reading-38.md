@@ -1,4 +1,4 @@
-Actions
+## Actions
 When you call an asynchronous API, there are two crucial moments in time: the moment you start the call, and the moment when you receive an answer (or a timeout).
 
 Each of these two moments usually require a change in the application state; to do that, you need to dispatch normal actions that will be processed by reducers synchronously. Usually, for any API request you'll want to dispatch at least three different kinds of actions:
@@ -21,14 +21,14 @@ You may use a dedicated status field in your actions:
 { type: 'FETCH_POSTS', status: 'error', error: 'Oops' }
 { type: 'FETCH_POSTS', status: 'success', response: { ... } }
 
-Copy
+
 Or you can define separate types for them:
 
 { type: 'FETCH_POSTS_REQUEST' }
 { type: 'FETCH_POSTS_FAILURE', error: 'Oops' }
 { type: 'FETCH_POSTS_SUCCESS', response: { ... } }
 
-Synchronous Action Creators
+## Synchronous Action Creators
 
      actions.js (Synchronous)
      export const SELECT_SUBREDDIT = 'SELECT_SUBREDDIT'
